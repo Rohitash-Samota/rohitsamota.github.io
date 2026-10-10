@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rohitash Samota | Backend Engineer (Java, Spring Boot, Kafka, Node.js)</title>
+<meta name="description" content="Rohitash Samota is a backend engineer in Jaipur building event-driven systems with Java, Spring Boot, Node.js, Kafka and RabbitMQ. Payments, subscriptions and AI assistants at Groww (Tax2win) and Droom." />
+<meta name="theme-color" content="#13171b" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rohitash Samota | Backend Engineer" />
+<meta property="og:description" content="Event-driven backends with Java, Spring Boot, Node.js, Kafka and RabbitMQ. Payments, subscriptions and an AI tax assistant serving 200K+ users." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313171b'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%23f4b740'/%3E%3Crect x='7' y='14' width='12' height='4' rx='2' fill='%23f4b740' opacity='.7'/%3E%3Crect x='7' y='20' width='15' height='4' rx='2' fill='%23f4b740' opacity='.45'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rohitash Samota",
+  "jobTitle": "Software Developer",
+  "worksFor": { "@type": "Organization", "name": "Groww (Tax2win)" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Malaviya National Institute of Technology, Jaipur" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN" },
+  "email": "mailto:rohitsamota44@gmail.com",
+  "knowsAbout": ["Java", "Spring Boot", "Node.js", "Apache Kafka", "RabbitMQ", "Event-driven architecture", "Microservices", "RAG"],
+  "sameAs": [
+    "https://linkedin.com/in/rohitsamota",
+    "https://github.com/Rohitash-Samota",
+    "https://leetcode.com/u/rohitsamota"
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #13171b;
+    --panel: #191e23;
+    --panel-2: #1f252b;
+    --well: #0f1215;
+    --line: #2a313a;
+    --line-2: #3a444f;
+    --text: #ece8df;
+    --muted: #a0a8b1;
+    --dim: #76808a;
+
+    /* one colour per kind of pipe, used the same way everywhere on the page */
+    --kafka: #f4b740;
+    --rabbit: #ff8a5e;
+    --pubsub: #78d6c2;
+    --store: #93b5ff;
+
+    --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, p { margin: 0; }
+  a { color: inherit; }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--kafka); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: rgba(244, 183, 64, .35); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--kafka); color: #1a1404; padding: 10px 14px; border-radius: 8px;
+    font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(19, 23, 27, .88);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 19px; letter-spacing: -.01em;
+    font-variation-settings: 'wdth' 82;
+    text-decoration: none;
+  }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .nav-links { display: flex; gap: 2px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  .nav-links a {
+    display: block; padding: 8px 12px; border-radius: 8px;
+    color: var(--muted); text-decoration: none; font-size: 15.5px;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--panel-2); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; border: 1px solid transparent;
+    font: 600 16px/1.1 var(--display); text-decoration: none; cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn-primary { background: var(--kafka); color: #1a1404; }
+  .btn-primary:hover { background: #ffc85c; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
+  .btn-ghost:hover { background: var(--panel-2); border-color: #4a5560; }
+  .btn-sm { padding: 9px 14px; font-size: 14.5px; border-radius: 8px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 96px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 56px; align-items: center;
+  }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--pubsub); box-shadow: 0 0 0 4px rgba(120, 214, 194, .16); }
+  .name {
+    font-size: clamp(3.4rem, 8.6vw, 6.6rem);
+    line-height: .88; font-weight: 800; letter-spacing: -.025em;
+    font-variation-settings: 'wdth' 75;
+    margin-bottom: 28px;
+  }
+  .lede { font-size: clamp(1.25rem, 2.1vw, 1.5rem); line-height: 1.38; max-width: 32ch; margin-bottom: 16px; }
+  .hero-sub { color: var(--muted); max-width: 50ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 28px 0 0; }
+  .profile-links a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 15.5px; }
+  .profile-links a:hover { color: var(--text); }
+  .profile-links svg { width: 18px; height: 18px; }
+
+  /* ---------- Live pipeline console ---------- */
+  .console { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; }
+  .console-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .console-head h2 { font-size: 16px; font-weight: 650; }
+  .console-head span { font-size: 13.5px; color: var(--dim); }
+  #pipe { display: block; width: 100%; height: auto; }
+  .console-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .log {
+    list-style: none; margin: 12px 0 0; padding: 10px 12px;
+    background: var(--well); border: 1px solid var(--line); border-radius: 10px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.75;
+    min-height: calc(5 * 1.75em + 22px);
+  }
+  .log li {
+    display: grid; grid-template-columns: 8ch 3ch 7ch minmax(0, 1fr) auto; gap: 10px;
+    color: var(--dim); white-space: nowrap; overflow: hidden;
+  }
+  .log li:first-child { color: var(--text); }
+  .log li:first-child .l-ev { color: var(--kafka); }
+  .log .l-ev { overflow: hidden; text-overflow: ellipsis; }
+  .log .empty { display: block; color: var(--dim); }
+  .caption { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
+
+  #pipe .wires path { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+  #pipe .node rect { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1; transition: stroke .45s, fill .45s; }
+  #pipe .node.hit rect { stroke: var(--kafka); fill: #29261b; }
+  #pipe .cons.hit rect { stroke: var(--text); fill: #262b31; }
+  #pipe .n-name { font-family: var(--mono); font-size: 13.5px; font-weight: 500; fill: var(--text); }
+  #pipe .n-sub { font-family: var(--display); font-size: 12px; fill: var(--muted); }
+  #pipe .broker-box { fill: #15191d; stroke: rgba(244, 183, 64, .38); stroke-width: 1; }
+  #pipe .b-title { font-family: var(--display); font-weight: 700; font-size: 14px; fill: var(--text); }
+  #pipe .b-topic { font-family: var(--mono); font-size: 12px; fill: var(--kafka); }
+  #pipe .lane { fill: #1b2025; stroke: var(--line); stroke-width: 1; }
+  #pipe .lane-id { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+  #pipe .lag { font-family: var(--mono); font-size: 11.5px; fill: var(--dim); }
+  #pipe .lag.on { fill: var(--kafka); }
+  #pipe .cell { fill: #232a31; transition: fill .6s; }
+  #pipe .cell.done { fill: #48515b; }
+  #pipe .cell.pending { fill: var(--kafka); }
+  #pipe .cell.fresh { fill: #fff4d6; transition: none; }
+  #pipe .sink rect { fill: transparent; stroke-width: 1; transition: fill .45s; }
+  #pipe .sink text { font-family: var(--mono); font-size: 12px; }
+  #pipe .sink.store rect { stroke: rgba(147, 181, 255, .55); }
+  #pipe .sink.store text { fill: var(--store); }
+  #pipe .sink.rabbit rect { stroke: rgba(255, 138, 94, .55); }
+  #pipe .sink.rabbit text { fill: var(--rabbit); }
+  #pipe .sink.pubsub rect { stroke: rgba(120, 214, 194, .55); }
+  #pipe .sink.pubsub text { fill: var(--pubsub); }
+  #pipe .sink.hit rect { fill: rgba(255, 255, 255, .08); }
+  #pipe .msg { transition: opacity .15s; }
+  #pipe .msg .core { fill: var(--mc); }
+  #pipe .msg .halo { fill: var(--mc); opacity: .22; }
+  #pipe .msg.kafka { --mc: var(--kafka); }
+  #pipe .msg.store { --mc: var(--store); }
+  #pipe .msg.rabbit { --mc: var(--rabbit); }
+  #pipe .msg.pubsub { --mc: var(--pubsub); }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 104px 0; border-top: 1px solid var(--line); }
+  .section-head { max-width: 660px; margin-bottom: 52px; }
+  .section-head h2, .h2 {
+    font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1; font-weight: 750; letter-spacing: -.02em;
+    font-variation-settings: 'wdth' 80;
+    margin-bottom: 16px;
+  }
+  .section-head p { color: var(--muted); font-size: 18px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .about-text p { max-width: 56ch; margin-bottom: 16px; color: #d8d4cb; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .principles { list-style: none; margin: 0; padding: 0; }
+  .principles li { padding: 22px 0; border-top: 1px solid var(--line); }
+  .principles li:last-child { border-bottom: 1px solid var(--line); }
+  .principles h3 { font-size: 20px; font-weight: 650; margin-bottom: 6px; }
+  .principles p { color: var(--muted); }
+
+  /* Patterns (tabs) */
+  .c-kafka { --c: var(--kafka); }
+  .c-rabbit { --c: var(--rabbit); }
+  .c-pubsub { --c: var(--pubsub); }
+  .c-store { --c: var(--store); }
+  .tablist {
+    display: flex; gap: 2px; border-bottom: 1px solid var(--line);
+    overflow-x: auto; scrollbar-width: none; margin-bottom: 36px;
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    padding: 12px 16px; color: var(--muted); font: 500 16px var(--display); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--c); }
+  .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
+  .panel-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 44px; align-items: start; }
+  .panel h3 {
+    display: flex; align-items: center; gap: 12px;
+    font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.1;
+    font-variation-settings: 'wdth' 85; margin-bottom: 22px;
+  }
+  .panel h3 .sw { width: 14px; height: 14px; border-radius: 4px; }
+  .facts { margin: 0; display: grid; gap: 18px; }
+  .facts dt { font-weight: 650; font-size: 15.5px; }
+  .facts dd { margin: 3px 0 0; color: var(--muted); max-width: 54ch; }
+  .facts .mine dt { color: var(--c); }
+  .code { background: var(--well); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .code-head {
+    display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); font: 500 12.5px var(--mono); color: var(--muted);
+  }
+  .code-head b { font-weight: 500; color: var(--c); }
+  .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font: 13px/1.68 var(--mono); color: #d9d5cb; tab-size: 4; }
+  .code-note { font-size: 13.5px; color: var(--dim); margin-top: 10px; }
+  .tok-cm { color: #7f8a95; font-style: italic; }
+  .tok-st { color: #a6dfcd; }
+  .tok-kw { color: #adc5ff; }
+  .tok-an { color: #ffb092; }
+
+  /* Selected work */
+  .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; padding: 56px 0; border-top: 1px solid var(--line); }
+  .case:first-child { border-top: 0; padding-top: 0; }
+  .case:last-child { padding-bottom: 0; }
+  .case-meta { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  .case h3 {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.05; font-weight: 750; letter-spacing: -.015em;
+    font-variation-settings: 'wdth' 82; margin-bottom: 18px;
+  }
+  .case .desc { color: #d8d4cb; max-width: 54ch; }
+  .impact { display: flex; flex-wrap: wrap; gap: 16px 36px; list-style: none; margin: 28px 0 0; padding: 0; }
+  .impact li { display: flex; flex-direction: column; }
+  .impact strong {
+    font-size: 2.25rem; line-height: 1; font-weight: 750; color: var(--kafka);
+    font-variation-settings: 'wdth' 75;
+  }
+  .impact span { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 24px 0 0; padding: 0; }
+  .stack li { font: 500 12.5px var(--mono); padding: 5px 9px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--muted); }
+  .flow-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 6px; }
+  .flow-title { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+  .flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .flow li { position: relative; padding: 0 0 20px 46px; counter-increment: step; }
+  .flow li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--ink);
+    display: grid; place-items: center; font: 600 12.5px var(--mono); color: var(--kafka);
+  }
+  .flow li::after { content: ''; position: absolute; left: 14px; top: 32px; bottom: 4px; width: 1px; background: var(--line-2); }
+  .flow li:last-child::after { display: none; }
+  .flow code { display: block; font: 500 13.5px/1.5 var(--mono); color: var(--text); margin: 3px 0 2px; }
+  .flow span { color: var(--muted); font-size: 15.5px; display: block; }
+
+  /* Experience */
+  .role { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 44px; padding: 48px 0; border-top: 1px solid var(--line); }
+  .role:first-child { border-top: 0; padding-top: 0; }
+  .role:last-child { padding-bottom: 0; }
+  .role-head { position: sticky; top: 96px; align-self: start; }
+  .role-head h3 { font-size: 27px; line-height: 1.15; font-weight: 700; font-variation-settings: 'wdth' 85; margin-bottom: 8px; }
+  .role-head h3 small { font-size: 17px; font-weight: 500; color: var(--muted); font-variation-settings: 'wdth' 100; }
+  .role-title { font-weight: 550; }
+  .role-dates { color: var(--muted); font-size: 15.5px; margin-top: 2px; }
+  .now {
+    display: inline-block; margin-top: 14px; font-size: 13px; padding: 3px 10px; border-radius: 999px;
+    color: var(--pubsub); background: rgba(120, 214, 194, .1); border: 1px solid rgba(120, 214, 194, .3);
+  }
+  .records { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--line-2); }
+  .rec { position: relative; padding-bottom: 28px; }
+  .rec:last-child { padding-bottom: 0; }
+  .rec::before { content: ''; position: absolute; left: -29px; top: 9px; width: 9px; height: 9px; border-radius: 2px; background: var(--line-2); }
+  .role.current .rec::before { background: var(--kafka); }
+  .rec h4 { font-size: 19.5px; font-weight: 650; line-height: 1.3; margin-bottom: 4px; }
+  .rec p { color: var(--muted); max-width: 62ch; }
+  .rec-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 10px; }
+  .rec-meta .tech { font: 500 12.5px var(--mono); color: var(--muted); }
+  .rec-meta .win { font-size: 15px; font-weight: 600; color: var(--kafka); }
+
+  /* Skills */
+  .skill-row { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .skill-row:last-child { border-bottom: 1px solid var(--line); }
+  .skill-row h3 { font-size: 16.5px; font-weight: 600; padding-top: 5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .tags li {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; padding: 5px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line);
+  }
+  .tags li[class]::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+
+  /* Recognition + education */
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .h3-like { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 750; line-height: 1.05; font-variation-settings: 'wdth' 82; margin-bottom: 20px; }
+  .awards { list-style: none; margin: 0; padding: 0; }
+  .awards li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .awards li:last-child { border-bottom: 1px solid var(--line); }
+  .awards h3 { font-size: 18.5px; font-weight: 650; margin-bottom: 2px; }
+  .awards p { color: var(--muted); }
+  .awards a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+  .awards a:hover { text-decoration-color: var(--kafka); }
+  .edu { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .edu h3 { font-size: 21px; font-weight: 650; line-height: 1.25; margin-bottom: 6px; }
+  .edu p { color: var(--muted); }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .contact-intro p { color: var(--muted); max-width: 46ch; font-size: 18px; }
+  .big-email {
+    display: inline-block; margin-top: 28px;
+    font-size: clamp(1.3rem, 3.1vw, 2.05rem); font-weight: 700; font-variation-settings: 'wdth' 80;
+    color: var(--kafka); text-decoration: none; border-bottom: 2px solid rgba(244, 183, 64, .35);
+    overflow-wrap: anywhere;
+  }
+  .big-email:hover { border-bottom-color: var(--kafka); }
+  .contact-intro .profile-links { margin-top: 32px; }
+  .form { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 14.5px; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%; background: var(--well); border: 1px solid var(--line-2); border-radius: 10px;
+    padding: 12px 14px; color: var(--text); font: 16px/1.4 var(--display); resize: vertical;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--kafka); box-shadow: 0 0 0 3px rgba(244, 183, 64, .18); }
+  .form .btn { width: 100%; margin-top: 4px; }
+  .form-help { font-size: 13.5px; color: var(--dim); margin-top: 12px; }
+  .form-help.err { color: var(--rabbit); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .about-grid, .two-col, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .case { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .panel-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+  @media (max-width: 820px) {
+    .nav .wrap { flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
+    .nav-cta { margin-left: auto; }
+    .nav-links { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; padding: 8px 10px; }
+    .role { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .role-head { position: static; }
+    .skill-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 40px 0 64px; }
+    .section { padding: 68px 0; }
+    .section-head { margin-bottom: 36px; }
+    .console { padding: 14px 10px 12px; border-radius: 14px; }
+    .console-head { padding: 0 4px; }
+    .console-actions, .caption { padding: 0 4px; }
+    .log li { grid-template-columns: 3ch 7ch minmax(0, 1fr); }
+    .log .l-time, .log .l-key { display: none; }
+    .form { padding: 20px; }
+    .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .flow-wrap { padding: 18px 16px 4px; }
+    .code pre { font-size: 12.5px; padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rohitash Samota, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f252b"/><rect x="7" y="8" width="18" height="4" rx="2" fill="#f4b740"/><rect x="7" y="14" width="12" height="4" rx="2" fill="#f4b740" opacity=".7"/><rect x="7" y="20" width="15" height="4" rx="2" fill="#f4b740" opacity=".45"/></svg>
+      Rohitash Samota
+    </a>
+    <nav aria-label="Sections" style="display:contents">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#patterns">Messaging</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="mailto:rohitsamota44@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status"><i aria-hidden="true"></i>Open to backend engineering roles</p>
+      <h1 class="name">Rohitash<br />Samota</h1>
+      <p class="lede">Backend engineer building event-driven systems with Java, Spring Boot, Node.js, Kafka and RabbitMQ.</p>
+      <p class="hero-sub">3+ years shipping payments, subscriptions and an AI tax assistant used by 200K+ people. Software Developer at Groww (Tax2win), based in Jaipur.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:rohitsamota44@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="#work">See selected work</a>
+      </div>
+      <ul class="profile-links">
+        <li><a href="https://github.com/Rohitash-Samota" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+        <li><a href="https://linkedin.com/in/rohitsamota" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a></li>
+        <li><a href="https://leetcode.com/u/rohitsamota" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.396.32-.316a1.374 1.374 0 0 0 .366-.975 1.374 1.374 0 0 0-1.374-1.374h-1.252a1.374 1.374 0 0 0-.966.395l-2.396 2.374c-1.171 1.127-3.045 1.114-4.193-.026l-4.223-4.169a2.703 2.703 0 0 1-.007-3.916l3.854-4.125 5.406-5.789a1.374 1.374 0 0 0-.395-2.126A1.374 1.374 0 0 0 13.483 0z"/></svg>LeetCode</a></li>
+      </ul>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-head">
+        <h2>Event pipeline</h2>
+        <span>Simulated, live</span>
+      </div>
+
+      <svg id="pipe" viewBox="0 0 480 416" role="img" aria-labelledby="pipe-t pipe-d">
+        <title id="pipe-t">Event pipeline</title>
+        <desc id="pipe-d">Three producer services, a Spring Boot checkout service, a Node.js Lambda and a FastAPI assistant, publish events to a Kafka topic with three partitions. One consumer group reads the partitions and writes to MySQL, a RabbitMQ queue and Redis pub/sub.</desc>
+
+        <g class="wires" aria-hidden="true">
+          <path d="M82 62V84M240 62V84M398 62V84" />
+          <path d="M82 262V296M240 262V296M398 262V296" />
+          <path d="M82 348V372M240 348V372M398 348V372" />
+        </g>
+
+        <g id="prod0" class="node" transform="translate(12 10)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">checkout-svc</text><text class="n-sub" x="12" y="41">Spring Boot</text></g>
+        <g id="prod1" class="node" transform="translate(170 10)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">filing-lambda</text><text class="n-sub" x="12" y="41">Node.js on Lambda</text></g>
+        <g id="prod2" class="node" transform="translate(328 10)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">assistant-api</text><text class="n-sub" x="12" y="41">FastAPI + RAG</text></g>
+
+        <g>
+          <rect class="broker-box" x="12" y="84" width="456" height="178" rx="12" />
+          <text class="b-title" x="100" y="108">Kafka topic</text>
+          <text class="b-topic" x="258" y="108">platform.events</text>
+          <rect class="lane" x="20" y="122" width="440" height="34" rx="7" />
+          <rect class="lane" x="20" y="168" width="440" height="34" rx="7" />
+          <rect class="lane" x="20" y="214" width="440" height="34" rx="7" />
+          <text class="lane-id" x="30" y="143.5">p0</text>
+          <text class="lane-id" x="30" y="189.5">p1</text>
+          <text class="lane-id" x="30" y="235.5">p2</text>
+          <g id="cells0"></g><g id="cells1"></g><g id="cells2"></g>
+          <text id="lag0" class="lag" x="452" y="143" text-anchor="end">lag 0</text>
+          <text id="lag1" class="lag" x="452" y="189" text-anchor="end">lag 0</text>
+          <text id="lag2" class="lag" x="452" y="235" text-anchor="end">lag 0</text>
+        </g>
+
+        <g id="cons0" class="node cons" transform="translate(12 296)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">recon-worker</text><text class="n-sub" x="12" y="41">settles payments</text></g>
+        <g id="cons1" class="node cons" transform="translate(170 296)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">notify-worker</text><text class="n-sub" x="12" y="41">sends notifications</text></g>
+        <g id="cons2" class="node cons" transform="translate(328 296)"><rect width="140" height="52" rx="9" /><text class="n-name" x="12" y="23">cache-sync</text><text class="n-sub" x="12" y="41">refreshes caches</text></g>
+
+        <g id="sink0" class="sink store" transform="translate(12 372)"><rect width="140" height="32" rx="16" /><text x="70" y="20.5" text-anchor="middle">MySQL ledger</text></g>
+        <g id="sink1" class="sink rabbit" transform="translate(170 372)"><rect width="140" height="32" rx="16" /><text x="70" y="20.5" text-anchor="middle">RabbitMQ queue</text></g>
+        <g id="sink2" class="sink pubsub" transform="translate(328 372)"><rect width="140" height="32" rx="16" /><text x="70" y="20.5" text-anchor="middle">Redis pub/sub</text></g>
+
+        <g id="dots" aria-hidden="true"></g>
+      </svg>
+
+      <div class="console-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="btn-publish">Publish an event</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-stream">Pause stream</button>
+      </div>
+      <ol class="log" id="log" aria-label="Latest events">
+        <li class="empty">Waiting for the first event</li>
+      </ol>
+      <p class="caption">Each event's key is hashed to a partition. Amber cells are events a consumer hasn't processed yet, which is what "lag" counts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <h2 class="h2">How I build backends</h2>
+      <p>I like the parts of a system people only notice when they break: payment callbacks, retries, queues and the jobs that keep data in sync.</p>
+      <p>At Groww (Tax2win) I work on UPI checkout, pricing tools and an AI tax assistant that serves 200K+ users. Before that, at Droom, I moved legacy PHP services to Java Spring Boot and built the subscription and onboarding flows, with Kafka carrying events between services.</p>
+      <p>I've solved 600+ DSA problems and still enjoy a good system design whiteboard session.</p>
+    </div>
+    <ul class="principles">
+      <li>
+        <h3>Events are the source of truth</h3>
+        <p>Services publish what happened and other services react. That keeps them loosely coupled and easy to extend without touching the publisher.</p>
+      </li>
+      <li>
+        <h3>Every message can arrive twice</h3>
+        <p>Consumers and webhooks are idempotent, so retries, redeliveries and duplicate callbacks are safe by design.</p>
+      </li>
+      <li>
+        <h3>Failure is a normal path</h3>
+        <p>Expiry, retries, dead-letter queues and reconciliation get designed on day one, not after the first incident.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PATTERNS ============ -->
+<section class="section" id="patterns">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Picking the right pipe</h2>
+      <p>Kafka, RabbitMQ and pub/sub solve different problems. Here's when I reach for each one, with the code pattern I use.</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Messaging patterns">
+      <button class="tab c-kafka" role="tab" id="tab-kafka" aria-controls="panel-kafka" aria-selected="true"><span class="sw"></span>Kafka</button>
+      <button class="tab c-rabbit" role="tab" id="tab-rabbit" aria-controls="panel-rabbit" aria-selected="false" tabindex="-1"><span class="sw"></span>RabbitMQ</button>
+      <button class="tab c-pubsub" role="tab" id="tab-pubsub" aria-controls="panel-pubsub" aria-selected="false" tabindex="-1"><span class="sw"></span>Pub/Sub</button>
+      <button class="tab c-store" role="tab" id="tab-hooks" aria-controls="panel-hooks" aria-selected="false" tabindex="-1"><span class="sw"></span>Idempotent webhooks</button>
+    </div>
+
+    <div class="panel c-kafka" role="tabpanel" id="panel-kafka" aria-labelledby="tab-kafka" tabindex="0">
+      <div class="panel-grid">
+        <div>
+          <h3><span class="sw"></span>Kafka: a log many services can replay</h3>
+          <dl class="facts">
+            <div><dt>What it is</dt><dd>A durable, ordered log split into partitions. Producers append events; each consumer group reads at its own pace and can rewind to any offset.</dd></div>
+            <div><dt>Reach for it when</dt><dd>Several services need the same business events, order matters per key (one user, one order), or you may need to replay history.</dd></div>
+            <div><dt>Trade-off</dt><dd>More to run and watch: partition counts, retention and consumer lag all need attention.</dd></div>
+            <div class="mine"><dt>In my work</dt><dd>Subscription buyer journey at Droom, built on Spring Boot and Kafka with payment integration for BTC packages.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="code"><div class="code-head"><span>SubscriptionEvents.java</span><b>Spring Kafka</b></div><pre><code>// Producer: key by userId so one buyer's events stay in order
+kafkaTemplate.send("subscription.events", event.userId(), event);
+
+// Consumer: instances in one group share the partitions
+@KafkaListener(topics = "subscription.events", groupId = "package-activation")
+public void onEvent(SubscriptionEvent event, Acknowledgment ack) {
+    if (processed.contains(event.id())) {   // redelivered? skip it
+        ack.acknowledge();
+        return;
+    }
+    packages.activate(event.userId(), event.packageId());
+    processed.add(event.id());
+    ack.acknowledge();                       // commit only after the work is done
+}</code></pre></div>
+          <p class="code-note">Simplified example of the pattern.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel c-rabbit" role="tabpanel" id="panel-rabbit" aria-labelledby="tab-rabbit" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div>
+          <h3><span class="sw"></span>RabbitMQ: work queues that retry</h3>
+          <dl class="facts">
+            <div><dt>What it is</dt><dd>A broker that routes each message to a queue, where exactly one worker picks it up, acknowledges it, or rejects it to a dead-letter queue.</dd></div>
+            <div><dt>Reach for it when</dt><dd>You're distributing background jobs: emails, notifications, document processing, anything that should retry on failure and spread across workers.</dd></div>
+            <div><dt>Trade-off</dt><dd>No replay. Once a message is acknowledged it's gone, so if many services need the same event, Kafka is the better fit.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="code"><div class="code-head"><span>email-worker.js</span><b>Node.js + amqplib</b></div><pre><code>// Durable queue; rejected messages go to a dead-letter exchange
+await ch.assertQueue('email.send', {
+  durable: true,
+  deadLetterExchange: 'email.dlx',
+});
+ch.prefetch(10);                    // at most 10 unacked messages per worker
+
+ch.consume('email.send', async (msg) => {
+  try {
+    await sendEmail(JSON.parse(msg.content.toString()));
+    ch.ack(msg);
+  } catch (err) {
+    ch.nack(msg, false, false);     // don't requeue: park it in the DLX
+  }
+});</code></pre></div>
+          <p class="code-note">Simplified example of the pattern.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel c-pubsub" role="tabpanel" id="panel-pubsub" aria-labelledby="tab-pubsub" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div>
+          <h3><span class="sw"></span>Pub/Sub: tell everyone, right now</h3>
+          <dl class="facts">
+            <div><dt>What it is</dt><dd>Fan-out messaging. A publisher sends to a channel and every subscriber gets its own copy at the same moment.</dd></div>
+            <div><dt>Reach for it when</dt><dd>Every listener must react: cache invalidation across app instances, live updates, config changes.</dd></div>
+            <div><dt>Trade-off</dt><dd>Redis pub/sub keeps nothing. A subscriber that's offline misses the message, so events that must not be lost go to Kafka or a durable RabbitMQ fanout exchange instead.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="code"><div class="code-head"><span>cache-sync.js</span><b>Node.js + Redis</b></div><pre><code>// Publisher: tell every app instance a price changed
+await redis.publish('pricing.updated', JSON.stringify({ sku, price }));
+
+// Subscriber: runs on every instance, each gets its own copy
+const sub = redis.duplicate();
+await sub.connect();
+await sub.subscribe('pricing.updated', (raw) => {
+  const { sku } = JSON.parse(raw);
+  localCache.delete(sku);           // drop the stale copy; next read refetches
+});</code></pre></div>
+          <p class="code-note">Simplified example of the pattern.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel c-store" role="tabpanel" id="panel-hooks" aria-labelledby="tab-hooks" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div>
+          <h3><span class="sw"></span>Idempotent webhooks: same result, every time</h3>
+          <dl class="facts">
+            <div><dt>What it is</dt><dd>Payment gateways retry callbacks, so the same webhook can arrive late or more than once. The handler has to produce the same result however many times it runs.</dd></div>
+            <div><dt>Reach for it when</dt><dd>Any payment callback, and any consumer where a duplicate would charge, credit or notify someone twice.</dd></div>
+            <div><dt>Trade-off</dt><dd>You need a durable record of what's been processed, and a reconciliation job for the callbacks that never arrive.</dd></div>
+            <div class="mine"><dt>In my work</dt><dd>Dynamic UPI QR checkout at Groww (Tax2win): idempotent CCAvenue webhooks, duplicate-payment handling and reconciliation.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="code"><div class="code-head"><span>PaymentWebhookController.java</span><b>Spring Boot + MySQL</b></div><pre><code>@PostMapping("/webhooks/payment")
+@Transactional
+public ResponseEntity&lt;Void&gt; onCallback(@RequestBody PaymentCallback cb) {
+    // UNIQUE(gateway_txn_id): the insert itself is the duplicate check
+    boolean firstTime = webhookLog.insertIfAbsent(cb.gatewayTxnId(), cb.status());
+    if (!firstTime) {
+        return ResponseEntity.ok().build();   // seen before: acknowledge, do nothing
+    }
+    Order order = orders.findByIdForUpdate(cb.orderId());   // row lock vs concurrent requests
+    order.applyPayment(cb.status(), cb.amount());
+    return ResponseEntity.ok().build();
+}</code></pre></div>
+          <p class="code-note">Simplified example of the pattern.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECTED WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>Three systems where the hard part was what happens between services: expiry, retries, duplicates and keeping data in sync.</p>
+    </div>
+
+    <div>
+      <article class="case">
+        <div>
+          <p class="case-meta">Groww (Tax2win), 2025 to now</p>
+          <h3>Dynamic UPI QR checkout</h3>
+          <p class="desc">Users pay by scanning a UPI QR code that expires. Showing the QR is the easy part. The real work is everything around it: codes that expire mid-payment, coupons claimed from two tabs at once, users who pay twice, and gateway callbacks that arrive late or more than once.</p>
+          <ul class="impact">
+            <li><strong>20%</strong><span>fewer payment drop-offs</span></li>
+          </ul>
+          <ul class="stack" aria-label="Tech used">
+            <li>Java</li><li>Spring Boot</li><li>MySQL</li><li>CCAvenue</li>
+          </ul>
+        </div>
+        <div class="flow-wrap">
+          <p class="flow-title">How a payment moves through it (simplified)</p>
+          <ol class="flow">
+            <li><code>checkout.started</code><span>Order is created and the coupon is locked to it, so a second request can't spend it again.</span></li>
+            <li><code>qr.generated</code><span>A dynamic UPI QR with a short expiry is shown to the user.</span></li>
+            <li><code>qr.expired</code><span>The old code is retired and a fresh one issued for the same order.</span></li>
+            <li><code>payment.callback</code><span>CCAvenue's webhook arrives, sometimes late, sometimes twice. Duplicates are ignored.</span></li>
+            <li><code>payment.settled</code><span>The order is marked paid exactly once, even under concurrent requests.</span></li>
+            <li><code>reconciliation.run</code><span>Gateway records are matched against orders to catch anything that slipped through.</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <p class="case-meta">Groww (Tax2win), 2025 to now</p>
+          <h3>AI tax assistant</h3>
+          <p class="desc">A chat assistant that answers tax-filing questions from Tax2win's own knowledge base. Answers are grounded in retrieved documents, and automated sync pipelines keep the knowledge base current as content changes.</p>
+          <ul class="impact">
+            <li><strong>200K+</strong><span>users served</span></li>
+          </ul>
+          <ul class="stack" aria-label="Tech used">
+            <li>Python</li><li>FastAPI</li><li>RAG</li><li>Qdrant</li><li>Google Gemini</li>
+          </ul>
+        </div>
+        <div class="flow-wrap">
+          <p class="flow-title">How a question gets answered (simplified)</p>
+          <ol class="flow">
+            <li><code>knowledge.changed</code><span>Tax content is added or updated at the source.</span></li>
+            <li><code>knowledge.synced</code><span>A sync pipeline chunks and embeds it, then upserts it into Qdrant.</span></li>
+            <li><code>question.asked</code><span>A user's question reaches the FastAPI service.</span></li>
+            <li><code>context.retrieved</code><span>The closest matching chunks come back from Qdrant.</span></li>
+            <li><code>answer.generated</code><span>Gemini writes the answer from that retrieved context.</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <p class="case-meta">Droom, 2023 to 2025</p>
+          <h3>Subscription buyer journey</h3>
+          <p class="desc">The end-to-end flow for buying BTC subscription packages, from choosing a package through payment to activation, built on Spring Boot with Kafka carrying events between services. It won Droom's Top Gear Spot Award.</p>
+          <ul class="impact">
+            <li><strong>+10%</strong><span>renewal rate</span></li>
+            <li><strong>500+</strong><span>packages sold after launch</span></li>
+          </ul>
+          <ul class="stack" aria-label="Tech used">
+            <li>Java</li><li>Spring Boot</li><li>Apache Kafka</li><li>Payments</li>
+          </ul>
+        </div>
+        <div class="flow-wrap">
+          <p class="flow-title">How a purchase flows (simplified)</p>
+          <ol class="flow">
+            <li><code>package.selected</code><span>The buyer picks a BTC subscription package.</span></li>
+            <li><code>payment.completed</code><span>The payment integration confirms the purchase.</span></li>
+            <li><code>subscription.activated</code><span>Downstream services pick up the event and activate the package.</span></li>
+            <li><code>usage.recorded</code><span>Consumption is tracked against the package and shown in an admin panel.</span></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <p>3+ years as a developer, plus a 6-month internship. Newest first.</p>
+    </div>
+
+    <div>
+      <div class="role current">
+        <div class="role-head">
+          <h3>Groww <small>(Tax2win)</small></h3>
+          <p class="role-title">Software Developer</p>
+          <p class="role-dates">Sept 2025 to present, Jaipur</p>
+          <span class="now">Current role</span>
+        </div>
+        <ul class="records">
+          <li class="rec">
+            <h4>Dynamic UPI QR checkout</h4>
+            <p>Resilient payment backend handling QR expiry and regeneration, coupon locking, concurrent requests, idempotent webhooks, failed and duplicate payments, and reconciliation.</p>
+            <div class="rec-meta"><span class="win">20% fewer payment drop-offs</span><span class="tech">Java, Spring Boot, MySQL, CCAvenue</span></div>
+          </li>
+          <li class="rec">
+            <h4>AI chatbot for tax filing</h4>
+            <p>Designed and built a scalable AI tax assistant with automated knowledge-sync pipelines.</p>
+            <div class="rec-meta"><span class="win">200K+ users served</span><span class="tech">FastAPI, RAG, Qdrant, Gemini</span></div>
+          </li>
+          <li class="rec">
+            <h4>Dynamic pricing and banner management</h4>
+            <p>Admin panels for instant and scheduled price updates, category-based banners and change tracking.</p>
+            <div class="rec-meta"><span class="tech">DynamoDB, SQL</span></div>
+          </li>
+          <li class="rec">
+            <h4>Express Filing</h4>
+            <p>Serverless ITD PDF parsing and data extraction that auto-fills tax forms.</p>
+            <div class="rec-meta"><span class="win">60% faster filing</span><span class="tech">AWS Lambda, Node.js</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Droom Technology</h3>
+          <p class="role-title">Software Developer</p>
+          <p class="role-dates">June 2023 to Sept 2025, Gurugram</p>
+        </div>
+        <ul class="records">
+          <li class="rec">
+            <h4>Subscription buyer journey</h4>
+            <p>End-to-end buyer subscription flow with payment integration for BTC packages.</p>
+            <div class="rec-meta"><span class="win">+10% renewals, 500+ purchases</span><span class="tech">Spring Boot, Kafka</span></div>
+          </li>
+          <li class="rec">
+            <h4>Consumption tracking for user packages</h4>
+            <p>Usage tracking for subscription packages, with an admin panel for monitoring. Gave users and the business a clear view of what was used.</p>
+            <div class="rec-meta"><span class="win">+15% user retention</span><span class="tech">Spring Boot</span></div>
+          </li>
+          <li class="rec">
+            <h4>Access management panel</h4>
+            <p>Admin panel for real-time menu and subscription management, including changes after purchase.</p>
+            <div class="rec-meta"><span class="win">50% faster updates</span></div>
+          </li>
+          <li class="rec">
+            <h4>Vehicle onboarding revamp</h4>
+            <p>Led the move from PHP Laravel to Java Spring Boot, with a new React/Next.js frontend and Strapi CMS.</p>
+            <div class="rec-meta"><span class="win">60% faster onboarding, +30% vehicles onboarded</span><span class="tech">Spring Boot, Next.js, Strapi</span></div>
+          </li>
+          <li class="rec">
+            <h4>User onboarding optimisation</h4>
+            <p>Dynamic forms and catalog management supporting multi-category onboarding.</p>
+            <div class="rec-meta"><span class="win">3 min down to 1.6 min</span><span class="tech">Spring Boot</span></div>
+          </li>
+          <li class="rec">
+            <h4>Vehicle garage backend</h4>
+            <p>Designed and built the garage management backend, integrated with MyLocker for secure document storage.</p>
+            <div class="rec-meta"><span class="win">1,000+ users in month one</span><span class="tech">Spring Boot, MyLocker</span></div>
+          </li>
+          <li class="rec">
+            <h4>Retell AI voice agent</h4>
+            <p>Webhook-driven integration with Retell AI for an AI voice agent that books appointments.</p>
+            <div class="rec-meta"><span class="tech">Retell AI, webhooks</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Droom Technology</h3>
+          <p class="role-title">Software Developer Intern</p>
+          <p class="role-dates">Jan 2023 to June 2023, Gurugram</p>
+        </div>
+        <ul class="records">
+          <li class="rec">
+            <h4>Cart system migration</h4>
+            <p>Moved the cart system from PHP to Go for easier maintenance.</p>
+            <div class="rec-meta"><span class="win">20% fewer incompatibility issues</span><span class="tech">Go</span></div>
+          </li>
+          <li class="rec">
+            <h4>MoEngage integration</h4>
+            <p>Platform-wide MoEngage integration for user analytics and personalised campaigns.</p>
+            <div class="rec-meta"><span class="win">+30% engagement</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <p>Colour marks match the pipeline above: amber for Kafka, coral for RabbitMQ, mint for pub/sub, blue for data stores.</p>
+    </div>
+    <div>
+      <div class="skill-row"><h3>Messaging and events</h3>
+        <ul class="tags"><li class="c-kafka">Apache Kafka</li><li class="c-rabbit">RabbitMQ</li><li class="c-pubsub">Pub/Sub</li><li>Webhooks</li><li>Event-driven architecture</li></ul></div>
+      <div class="skill-row"><h3>Services and APIs</h3>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express.js</li><li>Python</li><li>FastAPI</li><li>REST APIs</li><li>GraphQL</li><li>Microservices</li></ul></div>
+      <div class="skill-row"><h3>Data stores</h3>
+        <ul class="tags"><li class="c-store">MySQL</li><li class="c-store">MongoDB</li><li class="c-store">Redis</li><li class="c-store">DynamoDB</li><li class="c-store">Elasticsearch</li><li class="c-store">Qdrant</li></ul></div>
+      <div class="skill-row"><h3>AI</h3>
+        <ul class="tags"><li>RAG</li><li>Google Gemini</li><li>LLM integration</li><li>Prompt engineering</li><li>Conversational AI</li></ul></div>
+      <div class="skill-row"><h3>Cloud and delivery</h3>
+        <ul class="tags"><li>AWS EC2</li><li>AWS S3</li><li>AWS Lambda</li><li>AWS CloudWatch</li><li>Docker</li><li>Jenkins</li><li>Git</li><li>Postman</li></ul></div>
+      <div class="skill-row"><h3>Frontend</h3>
+        <ul class="tags"><li>JavaScript</li><li>React</li><li>Next.js</li><li>Strapi</li></ul></div>
+      <div class="skill-row"><h3>Foundations</h3>
+        <ul class="tags"><li>System design</li><li>Data structures and algorithms</li><li>OOP and SOLID</li><li>DBMS</li><li>Operating systems</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOGNITION + EDUCATION ============ -->
+<section class="section" id="recognition">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="h3-like">Recognition</h2>
+      <ul class="awards">
+        <li><h3>Fire Cylinder Spot Award, Droom</h3><p>For marketplace optimisations that contributed to 1 lakh+ (100K+) new users.</p></li>
+        <li><h3>Top Gear Spot Award, Droom</h3><p>For building the subscription buyer journey.</p></li>
+        <li><h3>Tornado Award, Droom</h3><p>Team award for the homepage revamp that lifted the Lighthouse score from 25 to 75.</p></li>
+        <li><h3>600+ DSA problems solved</h3><p>Across competitive programming platforms. See my <a href="https://leetcode.com/u/rohitsamota" target="_blank" rel="noopener">LeetCode profile</a>.</p></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h3-like">Education</h2>
+      <div class="edu">
+        <h3>B.Tech in Electrical Engineering</h3>
+        <p>Malaviya National Institute of Technology (MNIT), Jaipur</p>
+        <p>July 2019 to May 2023</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <h2 class="h2">Hiring for a backend role?</h2>
+      <p>I'm open to backend and platform engineering roles, especially work on payments, messaging and distributed systems. Email is the quickest way to reach me.</p>
+      <a class="big-email" href="mailto:rohitsamota44@gmail.com">rohitsamota44@gmail.com</a>
+      <ul class="profile-links">
+        <li><a href="https://linkedin.com/in/rohitsamota" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Rohitash-Samota" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://leetcode.com/u/rohitsamota" target="_blank" rel="noopener">LeetCode</a></li>
+      </ul>
+    </div>
+
+    <form class="form" id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" /></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" /></div>
+      </div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="A little about the role or project"></textarea></div>
+      <button class="btn btn-primary" type="submit">Open email draft</button>
+      <p class="form-help" id="form-help" aria-live="polite">Opens your email app with this message filled in. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rohitash Samota, Jaipur</span>
+    <span>Updated October 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Live event pipeline ---------- */
+(function pipeline() {
+  var svg = document.getElementById('pipe');
+  var dotsLayer = document.getElementById('dots');
+  var logEl = document.getElementById('log');
+  var btnPub = document.getElementById('btn-publish');
+  var btnRun = document.getElementById('btn-stream');
+  if (!svg || !dotsLayer || !window.requestAnimationFrame) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var X = [82, 240, 398];                 // column centres (producers, consumers, sinks)
+  var LANE_TOP = [122, 168, 214];
+  var LANE_MID = [139, 185, 231];
+  var Y = { prodBottom: 62, consTop: 296, consBottom: 348, sinkTop: 372 };
+  var CELLS = 27, CELL_X0 = 52, CELL_STEP = 13;
+  var SPEED = reduce ? 6000 : 240;        // px per second
+  var SINK_KIND = ['store', 'rabbit', 'pubsub'];
+
+  var producers = [
+    { key: 'ord_', events: ['CheckoutStarted', 'CouponLocked', 'QrGenerated', 'QrRegenerated', 'PaymentCaptured', 'DuplicateWebhookIgnored'] },
+    { key: 'itr_', events: ['ItrPdfParsed', 'FormAutoFilled', 'FilingDrafted'] },
+    { key: 'usr_', events: ['QuestionAsked', 'ContextRetrieved', 'AnswerServed', 'KnowledgeSynced'] }
+  ];
+
+  var nextOffset = [10482, 7731, 9126];
+  var lag = [0, 0, 0];
+  var logState = [[], [], []];            // per partition: 'c' consumed, 'p' pending
+  var cellEls = [[], [], []];
+  var prefill = [16, 11, 21];
+
+  for (var p = 0; p < 3; p++) {
+    var g = document.getElementById('cells' + p);
+    for (var i = 0; i < CELLS; i++) {
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', CELL_X0 + i * CELL_STEP);
+      r.setAttribute('y', LANE_TOP[p] + 9);
+      r.setAttribute('width', 9);
+      r.setAttribute('height', 16);
+      r.setAttribute('rx', 2);
+      g.appendChild(r);
+      cellEls[p].push(r);
+    }
+    for (var j = 0; j < prefill[p]; j++) logState[p].push('c');
+    paint(p, false);
+  }
+
+  function paint(p, fresh) {
+    var arr = logState[p];
+    for (var i = 0; i < CELLS; i++) {
+      var s = arr[i];
+      cellEls[p][i].setAttribute('class', 'cell' + (s === 'c' ? ' done' : s === 'p' ? ' pending' : ''));
+    }
+    if (fresh) {
+      var el = cellEls[p][arr.length - 1];
+      el.classList.add('fresh');
+      setTimeout(function () { el.classList.remove('fresh'); }, 140);
+    }
+  }
+
+  function setLag(p) {
+    var t = document.getElementById('lag' + p);
+    t.textContent = 'lag ' + lag[p];
+    t.setAttribute('class', 'lag' + (lag[p] > 0 ? ' on' : ''));
+  }
+
+  function append(p) {
+    if (logState[p].length >= CELLS) logState[p].shift();
+    logState[p].push('p');
+    lag[p]++;
+    paint(p, true);
+    setLag(p);
+    return nextOffset[p]++;
+  }
+
+  function consume(p) {
+    var i = logState[p].indexOf('p');
+    if (i > -1) logState[p][i] = 'c';
+    lag[p] = Math.max(0, lag[p] - 1);
+    paint(p, false);
+    setLag(p);
+  }
+
+  function flash(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hit');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('hit'); }, 420);
+  }
+
+  function makeDot(kind) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'msg ' + kind);
+    var halo = document.createElementNS(NS, 'circle');
+    halo.setAttribute('r', 9); halo.setAttribute('class', 'halo');
+    var core = document.createElementNS(NS, 'circle');
+    core.setAttribute('r', 4.5); core.setAttribute('class', 'core');
+    g.appendChild(halo); g.appendChild(core);
+    dotsLayer.appendChild(g);
+    return g;
+  }
+
+  function place(dot, x, y) {
+    dot.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+  }
+
+  var active = [];
+  var raf = 0, last = 0;
+
+  function travel(dot, pts, done) {
+    var segs = [], total = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      segs.push({ x1: pts[i - 1][0], y1: pts[i - 1][1], x2: pts[i][0], y2: pts[i][1], len: len, start: total });
+      total += len;
+    }
+    place(dot, pts[0][0], pts[0][1]);
+    active.push({ dot: dot, segs: segs, total: total, d: 0, done: done });
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    for (var i = active.length - 1; i >= 0; i--) {
+      var a = active[i];
+      a.d = Math.min(a.total, a.d + SPEED * dt);
+      var s = a.segs[a.segs.length - 1];
+      for (var k = 0; k < a.segs.length; k++) {
+        if (a.d <= a.segs[k].start + a.segs[k].len) { s = a.segs[k]; break; }
+      }
+      var t = s.len ? (a.d - s.start) / s.len : 1;
+      place(a.dot, s.x1 + (s.x2 - s.x1) * t, s.y1 + (s.y2 - s.y1) * t);
+      if (a.d >= a.total) { active.splice(i, 1); a.done(); }
+    }
+    raf = active.length ? requestAnimationFrame(frame) : 0;
+  }
+
+  function hash(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function randKey() {
+    var k = '';
+    for (var i = 0; i < 4; i++) k += ABC[Math.floor(Math.random() * ABC.length)];
+    return k;
+  }
+
+  function addLog(p, off, ev, key) {
+    if (!logEl) return;
+    var empty = logEl.querySelector('.empty');
+    if (empty) empty.remove();
+    var li = document.createElement('li');
+    var time = new Date().toTimeString().slice(0, 8);
+    li.innerHTML = '<span class="l-time">' + time + '</span><span class="l-part">p' + p +
+      '</span><span class="l-off">#' + off + '</span><span class="l-ev">' + ev +
+      '</span><span class="l-key">' + key + '</span>';
+    logEl.insertBefore(li, logEl.firstChild);
+    while (logEl.children.length > 5) logEl.removeChild(logEl.lastElementChild);
+  }
+
+  function publish() {
+    if (active.length >= 9) return;
+    var pi = Math.floor(Math.random() * 3);
+    var prod = producers[pi];
+    var key = prod.key + randKey();
+    var p = hash(key) % 3;
+    var ev = prod.events[Math.floor(Math.random() * prod.events.length)];
+    flash('prod' + pi);
+    var dot = makeDot('kafka');
+    // 1. producer -> partition
+    travel(dot, [[X[pi], Y.prodBottom], [X[pi], LANE_MID[p]]], function () {
+      var off = append(p);
+      addLog(p, off, ev, key);
+      // 2. partition -> the consumer that owns it
+      travel(dot, [[X[pi], LANE_MID[p]], [X[p], LANE_MID[p]], [X[p], Y.consTop]], function () {
+        consume(p);
+        flash('cons' + p);
+        dot.style.opacity = 0;
+        dot.setAttribute('class', 'msg ' + SINK_KIND[p]);
+        setTimeout(function () {
+          place(dot, X[p], Y.consBottom);
+          dot.style.opacity = 1;
+          // 3. consumer -> store / queue / channel
+          travel(dot, [[X[p], Y.consBottom], [X[p], Y.sinkTop]], function () {
+            flash('sink' + p);
+            dot.remove();
+          });
+        }, reduce ? 0 : 220);
+      });
+    });
+  }
+
+  var running = !reduce, visible = true, timer = 0;
+  function schedule() {
+    clearTimeout(timer);
+    if (!running || !visible || document.hidden) return;
+    timer = setTimeout(function () { publish(); schedule(); }, 900 + Math.random() * 900);
+  }
+  function syncButton() { btnRun.textContent = running ? 'Pause stream' : 'Play stream'; }
+
+  btnPub.addEventListener('click', publish);
+  btnRun.addEventListener('click', function () { running = !running; syncButton(); schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      schedule();
+    }).observe(svg);
+  }
+
+  syncButton();
+  if (running) setTimeout(function () { publish(); schedule(); }, 500);
+})();
+
+/* ---------- Tabs ---------- */
+(function tabs() {
+  var list = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    list.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  list.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % list.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + list.length) % list.length;
+      if (e.key === 'Home') j = 0;
+      if (e.key === 'End') j = list.length - 1;
+      if (j !== null) { e.preventDefault(); select(list[j], true); }
+    });
+  });
+})();
+
+/* ---------- Code highlighting (comments, strings, annotations, keywords) ---------- */
+(function highlight() {
+  var re = /(\/\/[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")|(@\w+)|\b(public|void|return|if|boolean|new|try|catch|await|async|const)\b/g;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  document.querySelectorAll('.code code').forEach(function (el) {
+    var src = el.textContent, out = '', lastIdx = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(lastIdx, m.index));
+      var cls = m[1] ? 'tok-cm' : m[2] ? 'tok-st' : m[3] ? 'tok-an' : 'tok-kw';
+      out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      lastIdx = re.lastIndex;
+    }
+    el.innerHTML = out + esc(src.slice(lastIdx));
+  });
+})();
+
+/* ---------- Contact form: builds an email draft ---------- */
+(function contact() {
+  var form = document.getElementById('contact-form');
+  var help = document.getElementById('form-help');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var msg = form.message.value.trim();
+    if (!msg) {
+      help.textContent = 'Add a message first, then open the draft.';
+      help.classList.add('err');
+      form.message.focus();
+      return;
+    }
+    help.classList.remove('err');
+    var subject = 'Hello from ' + (name || 'your portfolio');
+    var body = msg + '\n\n' + (name ? name : '') + (email ? ' (' + email + ')' : '');
+    window.location.href = 'mailto:rohitsamota44@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.trim());
+    help.textContent = 'Your email app should open with the draft ready to send.';
+  });
+})();
+</script>
+</body>
+</html>
